@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>Айбек & Айгерим | Свадебное приглашение</title>
+    <title id="pageTitle">Айбек & Айгерим | Свадебное приглашение</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -11,15 +11,15 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         html {
             font-size: 16px;
             -webkit-tap-highlight-color: transparent;
         }
-        
+
         body {
             font-family: 'Georgia', 'Times New Roman', serif;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
                         url('https://i.pinimg.com/736x/75/e7/69/75e7695632ee2d2342d523e47096bd65.jpg');
             background-size: cover;
             background-position: center;
@@ -32,33 +32,39 @@
             width: 100%;
             -webkit-text-size-adjust: 100%;
         }
-        
+
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+                padding: 14px;
+            }
+        }
+
         .card {
             max-width: 650px;
             width: 100%;
-            background: white;
-            padding: 50px 40px;
+            background: #ffffff;
+            padding: clamp(32px, 7vw, 50px) clamp(20px, 6vw, 40px);
             text-align: center;
             border: 1px solid #f0f0f0;
         }
-        
+
         .invite-label {
             font-size: 0.75rem;
             letter-spacing: 4px;
             color: #8a8a8a;
-            margin-bottom: 25px;
+            margin-bottom: 24px;
             text-transform: uppercase;
             font-weight: 400;
             font-family: 'Arial', sans-serif;
         }
-        
-        /* ⭐⭐⭐ ПОЛНОСТЬЮ АДАПТИВНЫЕ ИМЕНА ⭐⭐⭐ */
+
         .names {
-            font-size: 3.2rem;
+            font-size: clamp(2rem, 8vw, 3.2rem);
             font-weight: 400;
             color: #1e1e1e;
             line-height: 1.2;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
             letter-spacing: 2px;
             display: flex;
             flex-wrap: wrap;
@@ -66,133 +72,170 @@
             justify-content: center;
             gap: 8px;
         }
-        
+
         .name-part {
             display: inline-block;
             white-space: nowrap;
         }
-        
+
         .and {
-            font-size: 2rem;
+            font-size: clamp(1.4rem, 5vw, 2rem);
             color: #b5a37e;
             display: inline-block;
             white-space: nowrap;
         }
-        
+
         .date {
-            font-size: 1.6rem;
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
             color: #b5a37e;
             font-weight: 300;
-            margin: 25px 0 20px;
+            margin: 22px 0;
             letter-spacing: 2px;
         }
-        
+
         .location {
-            margin: 30px 0;
-            padding: 25px;
+            margin: 28px 0;
+            padding: clamp(20px, 5vw, 26px);
             border: 1px solid #f0f0f0;
             background: transparent;
         }
-        
+
         .venue {
-            font-size: 1.5rem;
+            font-size: clamp(1.25rem, 4vw, 1.5rem);
             font-weight: 400;
             color: #1e1e1e;
             margin-bottom: 8px;
             letter-spacing: 1px;
         }
-        
+
         .address {
             color: #6a6a6a;
             font-size: 1rem;
             margin-bottom: 8px;
         }
-        
+
         .time {
             color: #b5a37e;
-            font-size: 1rem;
+            font-size: 0.95rem;
             margin-top: 10px;
             font-weight: 400;
             letter-spacing: 2px;
             text-transform: uppercase;
+            font-family: 'Arial', sans-serif;
         }
-        
+
         .divider {
             width: 40px;
             height: 1px;
             background: #b5a37e;
-            margin: 35px auto;
+            margin: 32px auto;
             border: none;
         }
-        
+
         .quote {
             font-style: italic;
             color: #6a6a6a;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             font-size: 1rem;
         }
-        
+
         .rsvp-text {
             color: #8a8a8a;
-            margin-bottom: 25px;
-            font-size: 0.85rem;
+            margin-bottom: 20px;
+            font-size: 0.82rem;
             letter-spacing: 2px;
             text-transform: uppercase;
             font-family: 'Arial', sans-serif;
         }
-        
-        .phone-btn {
-            display: inline-block;
-            background: transparent;
+
+        .actions-stack {
+            max-width: 360px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .guest-name-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e0e0e0;
+            background: #fafafa;
             color: #1e1e1e;
-            padding: 14px 45px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 0.95rem;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .guest-name-input:focus {
+            border-color: #b5a37e;
+            background: #ffffff;
+        }
+
+        .phone-btn,
+        .wa-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
             text-decoration: none;
-            border: 1px solid #1e1e1e;
-            letter-spacing: 3px;
-            font-size: 0.9rem;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
             transition: all 0.2s;
             font-family: 'Arial', sans-serif;
             text-transform: uppercase;
+            width: 100%;
         }
-        
+
+        .phone-btn {
+            background: transparent;
+            color: #1e1e1e;
+            border: 1px solid #1e1e1e;
+        }
+
         .phone-btn:hover {
             background: #1e1e1e;
-            color: white;
-            border-color: #1e1e1e;
+            color: #ffffff;
         }
-        
+
+        .wa-btn {
+            background: #1e1e1e;
+            color: #ffffff;
+            border: 1px solid #1e1e1e;
+        }
+
+        .wa-btn:hover {
+            background: #b5a37e;
+            border-color: #b5a37e;
+            color: #ffffff;
+        }
+
         .contact-person {
-            margin-top: 25px;
+            margin-top: 24px;
             font-size: 0.9rem;
             color: #8a8a8a;
         }
-        
+
+        .contact-person a {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px dashed #d0d0d0;
+        }
+
         .city {
-            margin-top: 30px;
+            margin-top: 28px;
             color: #b5a37e;
             font-size: 0.8rem;
             letter-spacing: 3px;
             text-transform: uppercase;
             font-family: 'Arial', sans-serif;
         }
-        
-        /* ⭐⭐⭐ УЛУЧШЕННАЯ АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ ⭐⭐⭐ */
-        @media (max-width: 768px) {
-            html { font-size: 15px; }
-            .card { padding: 40px 30px; }
-            
-            .names {
-                font-size: 2.8rem;
-                gap: 5px;
-            }
-            .and { font-size: 1.8rem; }
-            .date { font-size: 1.4rem; }
-            .venue { font-size: 1.3rem; }
-        }
-        
+
         @media (max-width: 600px) {
             .names {
-                font-size: 2.4rem;
                 flex-direction: column;
                 gap: 0;
             }
@@ -204,61 +247,10 @@
             .and {
                 display: block;
                 width: 100%;
-                font-size: 1.8rem;
-                margin: 5px 0;
+                margin: 4px 0;
             }
         }
-        
-        @media (max-width: 480px) {
-            html { font-size: 14px; }
-            .card { padding: 35px 25px; }
-            
-            .names {
-                font-size: 2.2rem;
-            }
-            .and { 
-                font-size: 1.6rem;
-                margin: 3px 0;
-            }
-            .date { 
-                font-size: 1.2rem; 
-                letter-spacing: 2px;
-            }
-            .venue { 
-                font-size: 1.2rem; 
-            }
-            .phone-btn { 
-                padding: 14px 35px; 
-                width: 100%;
-            }
-        }
-        
-        @media (max-width: 360px) {
-            html { font-size: 13px; }
-            .card { padding: 30px 20px; }
-            
-            .names {
-                font-size: 1.9rem;
-            }
-            .and {
-                font-size: 1.4rem;
-            }
-            .date {
-                font-size: 1.1rem;
-            }
-        }
-        
-        /* ⭐⭐ ОЧЕНЬ МАЛЕНЬКИЕ ТЕЛЕФОНЫ ⭐⭐ */
-        @media (max-width: 320px) {
-            html { font-size: 12px; }
-            .names {
-                font-size: 1.7rem;
-            }
-            .and {
-                font-size: 1.3rem;
-            }
-        }
-        
+
         h1, h2, h3, p, div, span, a {
             word-wrap: break-word;
             overflow-wrap: break-word;
@@ -267,42 +259,164 @@
 </head>
 <body>
     <div class="card">
-        <div class="invite-label">СВАДЕБНОЕ ПРИГЛАШЕНИЕ</div>
-        
-        <!-- ⭐⭐ ПОЛНОСТЬЮ АДАПТИВНЫЕ ИМЕНА ⭐⭐ -->
+        <div class="invite-label" id="inviteLabel">СВАДЕБНОЕ ПРИГЛАШЕНИЕ</div>
+
         <h1 class="names">
-            <span class="name-part">АЙБЕК</span>
-            <span class="and">&</span>
-            <span class="name-part">АЙГЕРИМ</span>
+            <span class="name-part" id="groomName">АЙБЕК</span>
+            <span class="and" id="andSymbol">&</span>
+            <span class="name-part" id="brideName">АЙГЕРИМ</span>
         </h1>
-        
-        <div class="date">26 ИЮНЯ 2026</div>
-        
+
+        <div class="date" id="eventDate">27 ИЮНЯ 2027</div>
+
         <div class="location">
-            <div class="venue">РЕСТОРАН «ДӘСТҮРЛІК»</div>
-            <div class="address">г. Астана, пр. Тауелсиздик, 15</div>
-            <div class="time">НАЧАЛО В 18:00</div>
+            <div class="venue" id="venueName">РЕСТОРАН «ДӘСТҮРЛІК»</div>
+            <div class="address" id="venueAddress">г. Астана, пр. Тауелсиздик, 15</div>
+            <div class="time" id="venueTime">НАЧАЛО В 18:00</div>
         </div>
-        
-        <div class="divider"></div>
-        
-        <div class="quote">
-            «Разделите с нами радость этого дня»
+
+        <hr class="divider">
+
+        <div class="quote" id="quoteText">«Разделите с нами радость этого дня»</div>
+
+        <div class="rsvp-text" id="rsvpText">Пожалуйста, подтвердите свое присутствие</div>
+
+        <div class="actions-stack">
+            <a id="callBtn" href="tel:+77771234567" class="phone-btn">
+                <i class="fas fa-phone-alt"></i>
+                <span id="callBtnLabel">ПОЗВОНИТЬ</span>
+            </a>
+
+            <input
+                type="text"
+                id="guestFullName"
+                class="guest-name-input"
+                placeholder="Фамилия и имя"
+                autocomplete="name"
+            >
+
+            <a id="waConfirmBtn" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span id="waBtnLabel">Подтвердить в WhatsApp</span>
+            </a>
         </div>
-        
-        <div class="rsvp-text">Пожалуйста, подтвердите свое присутствие</div>
-        
-        <a href="tel:+77771234567" class="phone-btn">
-            <i class="fas fa-phone-alt" style="margin-right: 8px;"></i> ПОЗВОНИТЬ
-        </a>
-        
-        <div class="contact-person">
-            Айгуль (организатор): +7 (777) 123-45-67
+
+        <div class="contact-person" id="contactPerson">
+            Айгуль (организатор): <a id="contactPhoneLink" href="tel:+77771234567">+7 (777) 123-45-67</a>
         </div>
-        
-        <div class="city">
-            АСТАНА • 2026
-        </div>
+
+        <div class="city" id="footerCity">АСТАНА • 2027</div>
     </div>
+
+    <script>
+        const EVENT_CONFIG = {
+            pageTitle: "Айбек & Айгерим | Свадебное приглашение",
+            bgImage: "https://i.pinimg.com/736x/75/e7/69/75e7695632ee2d2342d523e47096bd65.jpg",
+            inviteLabel: "СВАДЕБНОЕ ПРИГЛАШЕНИЕ",
+            groomName: "АЙБЕК",
+            andSymbol: "&",
+            brideName: "АЙГЕРИМ",
+            dateText: "27 ИЮНЯ 2027",
+            venueName: "РЕСТОРАН «ДӘСТҮРЛІК»",
+            venueAddress: "г. Астана, пр. Тауелсиздик, 15",
+            venueTime: "НАЧАЛО В 18:00",
+            quote: "«Разделите с нами радость этого дня»",
+            rsvpText: "Пожалуйста, подтвердите свое присутствие",
+            callButtonText: "ПОЗВОНИТЬ",
+            organizerName: "Айгуль (организатор)",
+            phoneDisplay: "+7 (777) 123-45-67",
+            phoneTel: "+77771234567",
+            waPhone: "77771234567",
+            placeholderName: "Фамилия и имя",
+            waButtonText: "Подтвердить в WhatsApp",
+            messageWithName: "Здравствуйте! Я {name}, буду на свадьбе 27 июня 2027.",
+            messageWithoutName: "Здравствуйте! Буду на свадьбе 27 июня 2027.",
+            cityFooter: "АСТАНА • 2027"
+        };
+
+        function setText(id, val) {
+            const el = document.getElementById(id);
+            if (el && val !== undefined) el.textContent = val;
+        }
+
+        function updateWaLink() {
+            const waBtn = document.getElementById("waConfirmBtn");
+            if (!waBtn) return;
+
+            const digits = String(EVENT_CONFIG.waPhone || EVENT_CONFIG.phoneDisplay || "").replace(/\D/g, "");
+            if (!digits) {
+                waBtn.href = "#";
+                return;
+            }
+
+            const input = document.getElementById("guestFullName");
+            const guestName = input ? input.value.trim() : "";
+            const template = guestName
+                ? EVENT_CONFIG.messageWithName
+                : EVENT_CONFIG.messageWithoutName;
+            const finalText = String(template || "").replace("{name}", guestName);
+
+            waBtn.href = `https://wa.me/${digits}?text=${encodeURIComponent(finalText)}`;
+        }
+
+        (function applyConfig() {
+            if (EVENT_CONFIG.pageTitle) document.title = EVENT_CONFIG.pageTitle;
+
+            if (EVENT_CONFIG.bgImage) {
+                document.body.style.backgroundImage =
+                    `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('${EVENT_CONFIG.bgImage}')`;
+            }
+
+            setText("inviteLabel", EVENT_CONFIG.inviteLabel);
+            setText("groomName", EVENT_CONFIG.groomName);
+            setText("andSymbol", EVENT_CONFIG.andSymbol);
+            setText("brideName", EVENT_CONFIG.brideName);
+            setText("eventDate", EVENT_CONFIG.dateText);
+            setText("venueName", EVENT_CONFIG.venueName);
+            setText("venueAddress", EVENT_CONFIG.venueAddress);
+            setText("venueTime", EVENT_CONFIG.venueTime);
+            setText("quoteText", EVENT_CONFIG.quote);
+            setText("rsvpText", EVENT_CONFIG.rsvpText);
+            setText("callBtnLabel", EVENT_CONFIG.callButtonText);
+            setText("waBtnLabel", EVENT_CONFIG.waButtonText);
+            setText("footerCity", EVENT_CONFIG.cityFooter);
+
+            const nameInput = document.getElementById("guestFullName");
+            if (nameInput && EVENT_CONFIG.placeholderName) {
+                nameInput.placeholder = EVENT_CONFIG.placeholderName;
+            }
+
+            const callBtn = document.getElementById("callBtn");
+            const phoneLink = document.getElementById("contactPhoneLink");
+            const contactPerson = document.getElementById("contactPerson");
+
+            if (callBtn && EVENT_CONFIG.phoneTel) {
+                callBtn.href = `tel:${EVENT_CONFIG.phoneTel}`;
+            }
+
+            if (contactPerson) {
+                contactPerson.innerHTML = "";
+                const labelSpan = document.createElement("span");
+                labelSpan.textContent = `${EVENT_CONFIG.organizerName || ""}: `;
+                contactPerson.appendChild(labelSpan);
+
+                const linkEl = document.createElement("a");
+                linkEl.id = "contactPhoneLink";
+                linkEl.textContent = EVENT_CONFIG.phoneDisplay || "";
+                if (EVENT_CONFIG.phoneTel) linkEl.href = `tel:${EVENT_CONFIG.phoneTel}`;
+                contactPerson.appendChild(linkEl);
+            } else if (phoneLink) {
+                phoneLink.textContent = EVENT_CONFIG.phoneDisplay || "";
+                if (EVENT_CONFIG.phoneTel) phoneLink.href = `tel:${EVENT_CONFIG.phoneTel}`;
+            }
+
+            updateWaLink();
+        })();
+
+        const guestInput = document.getElementById("guestFullName");
+        const waConfirmBtn = document.getElementById("waConfirmBtn");
+        if (guestInput) guestInput.addEventListener("input", updateWaLink);
+        if (waConfirmBtn) waConfirmBtn.addEventListener("click", updateWaLink);
+    </script>
 </body>
 </html>
